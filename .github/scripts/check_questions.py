@@ -80,7 +80,9 @@ def answer_key(path):
 def main():
     problems, checked = [], 0
     files = sorted(p for p in ROOT.rglob("*.md")
-                   if re.search(r"(practice-questions|mock-exam-\d)\.md$", p.name))
+                   if re.search(r"(practice-questions|mock-exam-\d)\.md$", p.name)
+                   # Translated copies (e.g. developer-foundations-ita) are not in the bank.
+                   and not p.relative_to(ROOT).parts[0].endswith("-ita"))
 
     for path in files:
         rel = path.relative_to(ROOT).as_posix()
